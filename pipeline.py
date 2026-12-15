@@ -95,7 +95,7 @@ def parse_listing(html, expected_date, min_records=50):
             flags.append('UNKNOWN_SALE_STATUS')
         if grouped:
             flags.append('GROUP_REVIEW')
-        if re.search(r'undivided|fractional|\bpercent interest\b|\b\d+/\d+\b.*interest', description or '', re.I):
+        if re.search(r'undivided|fractional|\bu\s*/\s*d\b|\bpercent interest\b|\b\d+/\d+\b.*interest', description or '', re.I):
             flags.append('FRACTIONAL_INTEREST')
         if (sale_type or '').upper() not in ('SALE', 'RESALE'):
             flags.append('SPECIAL_PROCEEDING')
