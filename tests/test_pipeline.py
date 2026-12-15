@@ -24,6 +24,10 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('FRACTIONAL_INTEREST', row['flags'])
         self.assertEqual(row['action'], 'HOLD')
 
+    def test_abbreviated_undivided_interest_is_flagged(self):
+        row = parse_listing(fixture(description='.50 U/D Interest In Lot 33.'), '2026-11-03', 1)[0]
+        self.assertIn('FRACTIONAL_INTEREST', row['flags'])
+
     def test_group_without_target_never_gets_free_bid(self):
         row = parse_listing(fixture(bid=False), '2026-11-03', 1)[0]
         self.assertIsNone(row['minimum_bid'])
